@@ -10,7 +10,7 @@ Extended IP access list BRANCH-USERS
     40 permit ip any any (245522 matches)
 
 Extended IP access list INTERNET-FILTER
-    10 deny ip 192.168.0.0 0.0.255.255 any (0 matches)
+    10 deny ip 192.168.1.0 0.0.255.255 any (0 matches)
     20 deny ip 10.0.0.0 0.255.255.255 any
     30 permit ip any any (3321 matches)
 

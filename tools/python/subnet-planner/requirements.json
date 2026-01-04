@@ -7,6 +7,6 @@
     { "name": "Guests", "hosts": 100 },
     { "name": "Printers", "hosts": 10 },
     { "name": "IDS", "hosts": 4 },
-    { "name": "ICS", "hosts": 2 }
+    { "name": "ICS", "hosts": 20 }
   ]
 }

@@ -343,7 +343,7 @@ def main():
 
     # ---------- Behavior Modes ----------
 
-    # Mode 1: show access-lists only
+    # Mode 1: show access-lists
     if args.show_acl and not args.running_config:
         acls = parse_show_acls(show_acl_text)
         if not acls:
@@ -355,7 +355,7 @@ def main():
         report = analyze_acls(acls, refs, running_config_provided=False)
 
 
-    # Mode 2: running-config only
+    # Mode 2: running-config
     elif args.running_config and not args.show_acl:
         # We can't parse ACE counters, but we can:
         # - extract ACL names

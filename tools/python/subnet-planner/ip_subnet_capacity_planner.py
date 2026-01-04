@@ -152,7 +152,7 @@ def plan_subnets(parent: IPv4Network, requirements: List[SubnetRequirement]):
     return allocations, failed, free_blocks
 
 
-# ---------- I/O helpers ----------
+# ---------- Interfaces ----------
 
 def load_file(path_str: str):
     path = Path(path_str)

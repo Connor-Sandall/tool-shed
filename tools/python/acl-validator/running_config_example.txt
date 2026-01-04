@@ -115,7 +115,7 @@ line vty 0 4
 !
 ip access-list standard MGMT-ONLY
  remark Example local-only ACL not used on interfaces
- permit 10.10.40.0 0.0.0.255
+ permit 10.10.50.0 0.0.0.255
 !
 ip access-list extended UNUSED-LEGACY-ACL
  remark Old policy no longer referenced anywhere
