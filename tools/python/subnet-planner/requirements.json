@@ -1,0 +1,12 @@
+{
+  "requirements": [
+    { "name": "Users", "hosts": 200 },
+    { "name": "Phones", "hosts": 280 },
+    { "name": "APs", "hosts": 40 },
+    { "name": "Servers", "hosts": 2 },
+    { "name": "Guests", "hosts": 100 },
+    { "name": "Printers", "hosts": 10 },
+    { "name": "IDS", "hosts": 4 },
+    { "name": "ICS", "hosts": 2 }
+  ]
+}

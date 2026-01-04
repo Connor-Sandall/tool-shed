@@ -1,0 +1,141 @@
+Building configuration...
+
+Current configuration : 6123 bytes
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service pad
+service password-encryption
+!
+hostname BRANCH-SW1
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$abc12345$abcdefghijklmnopQRSTUV
+!
+no ip domain-lookup
+ip domain-name branch.example.local
+!
+vtp mode transparent
+!
+ip routing
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+!
+vlan 10
+ name CORP-USERS
+vlan 20
+ name VOICE
+vlan 30
+ name GUEST-WIFI
+vlan 40
+ name MGMT
+vlan 50
+ name DMZ
+!
+interface GigabitEthernet0/1
+ description Uplink to WAN Router
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description User Access Switch
+ switchport mode trunk
+!
+interface GigabitEthernet0/3
+ description AP01
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet0/4
+ description IP Phone + Workstation
+ switchport voice vlan 20
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface Vlan10
+ description CORP USERS SVI
+ ip address 10.10.10.1 255.255.255.0
+ ip access-group BRANCH-USERS in
+ ip access-group 10 out
+ no shutdown
+!
+interface Vlan20
+ description VOICE SVI
+ ip address 10.10.20.1 255.255.255.0
+ ip helper-address 10.10.40.10
+ no shutdown
+!
+interface Vlan30
+ description GUEST WIFI SVI
+ ip address 10.10.30.1 255.255.255.0
+ ip access-group INTERNET-FILTER in
+ no shutdown
+!
+interface Vlan40
+ description MGMT SVI
+ ip address 10.10.40.1 255.255.255.0
+ ip access-group 25 in
+ no shutdown
+!
+interface Vlan50
+ description DMZ SVI
+ ip address 172.16.50.1 255.255.255.0
+ ip access-group DMZ-INBOUND in
+ no shutdown
+!
+interface Loopback0
+ description VPN Loopback
+ ip address 10.255.255.1 255.255.255.255
+ ip access-group VPN-POLICY out
+!
+ip default-gateway 10.10.10.254
+!
+ip dhcp snooping
+ip dhcp snooping vlan 10,20,30
+ip dhcp snooping information option
+!
+ip ssh version 2
+!
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+ privilege level 15
+line vty 0 4
+ access-class SECURE-ADMIN in
+ exec-timeout 15 0
+ transport input ssh
+ login local
+!
+!
+ip access-list standard MGMT-ONLY
+ remark Example local-only ACL not used on interfaces
+ permit 10.10.40.0 0.0.0.255
+!
+ip access-list extended UNUSED-LEGACY-ACL
+ remark Old policy no longer referenced anywhere
+ permit ip 192.0.2.0 0.0.0.255 any
+ deny   ip any any
+!
+ip access-list extended FIREWALL-INSIDE
+ remark Example ACL (referenced on another device, not here)
+ deny tcp 172.16.0.0 0.0.255.255 any eq 22
+ permit ip 172.16.0.0 0.0.255.255 any
+!
+ip access-list extended STRANGE-CORP-RULES
+ remark Another example only used on upstream firewall
+ permit ip host 192.168.50.10 any
+ permit ip any any
+ deny ip any any log
+!
+!
+banner motd ^C
+Unauthorized access is prohibited.
+^C
+!
+end

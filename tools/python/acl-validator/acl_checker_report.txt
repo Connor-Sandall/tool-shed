@@ -1,0 +1,101 @@
+ACL Checker Report
+================================================================================
+
+Total ACLs parsed: 6
+
+ACL: 10 (type: unknown)
+--------------------------------------------------------------------------------
+  Total ACEs: 0
+  Total matches: 0
+  Referenced in running-config: YES (14 lines)
+  Has any deny lines: NO
+  Has deny with log: NO
+  Contains permit any any: NO
+  Warnings:
+    - No explicit deny line; relies on implicit deny.
+  Sample references:
+    - vlan 10
+    - switchport access vlan 10
+    - ip address 10.10.10.1 255.255.255.0
+    - ip access-group 10 out
+    - ip address 10.10.20.1 255.255.255.0
+
+ACL: 25 (type: unknown)
+--------------------------------------------------------------------------------
+  Total ACEs: 0
+  Total matches: 0
+  Referenced in running-config: YES (1 lines)
+  Has any deny lines: NO
+  Has deny with log: NO
+  Contains permit any any: NO
+  Warnings:
+    - No explicit deny line; relies on implicit deny.
+  Sample references:
+    - ip access-group 25 in
+
+ACL: BRANCH-USERS (type: unknown)
+--------------------------------------------------------------------------------
+  Total ACEs: 0
+  Total matches: 0
+  Referenced in running-config: YES (1 lines)
+  Has any deny lines: NO
+  Has deny with log: NO
+  Contains permit any any: NO
+  Warnings:
+    - No explicit deny line; relies on implicit deny.
+  Sample references:
+    - ip access-group BRANCH-USERS in
+
+ACL: DMZ-INBOUND (type: unknown)
+--------------------------------------------------------------------------------
+  Total ACEs: 0
+  Total matches: 0
+  Referenced in running-config: YES (1 lines)
+  Has any deny lines: NO
+  Has deny with log: NO
+  Contains permit any any: NO
+  Warnings:
+    - No explicit deny line; relies on implicit deny.
+  Sample references:
+    - ip access-group DMZ-INBOUND in
+
+ACL: INTERNET-FILTER (type: unknown)
+--------------------------------------------------------------------------------
+  Total ACEs: 0
+  Total matches: 0
+  Referenced in running-config: YES (1 lines)
+  Has any deny lines: NO
+  Has deny with log: NO
+  Contains permit any any: NO
+  Warnings:
+    - No explicit deny line; relies on implicit deny.
+  Sample references:
+    - ip access-group INTERNET-FILTER in
+
+ACL: VPN-POLICY (type: unknown)
+--------------------------------------------------------------------------------
+  Total ACEs: 0
+  Total matches: 0
+  Referenced in running-config: YES (1 lines)
+  Has any deny lines: NO
+  Has deny with log: NO
+  Contains permit any any: NO
+  Warnings:
+    - No explicit deny line; relies on implicit deny.
+  Sample references:
+    - ip access-group VPN-POLICY out
+
+================================================================================
+Global Insights
+================================================================================
+
+
+ACLs missing explicit deny lines:
+  10, 25, BRANCH-USERS, DMZ-INBOUND, INTERNET-FILTER, VPN-POLICY
+
+Top ACLs by total matches:
+  - 10: 0 matches
+  - 25: 0 matches
+  - BRANCH-USERS: 0 matches
+  - DMZ-INBOUND: 0 matches
+  - INTERNET-FILTER: 0 matches
