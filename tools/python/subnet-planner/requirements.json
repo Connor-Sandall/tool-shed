@@ -1,4 +1,5 @@
 {
+  "parent_prefix": "10.0.0.0/16",
   "requirements": [
     { "name": "Users", "hosts": 200 },
     { "name": "Phones", "hosts": 280 },
